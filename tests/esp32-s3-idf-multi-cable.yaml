@@ -1,0 +1,56 @@
+# Multi-cable test: mixes explicit cable numbers (with a gap) and unnumbered cables
+# (auto-assigned to the lowest available indices in YAML order), plus input/output/both directions.
+esphome:
+  name: midi-usb-test-multi-cable
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+  level: VERY_VERBOSE
+
+tinyusb:
+  usb_manufacturer_str: "Open Show Rig"
+  usb_product_str: "ESPHome 4x4 USB MIDI"
+
+external_components:
+  - source:
+      type: local
+      path: ../../esphome-midi/components
+  - source:
+      type: local
+      path: ../components
+
+# Expected cable assignments:
+#   usb_auto_a -> cable 1 (0 and 2 are explicitly claimed)
+#   usb_c0     -> cable 0
+#   usb_c2     -> cable 2
+#   usb_auto_b -> cable 3
+midi_usb:
+  - id: usb_auto_a
+    direction: input
+    thru: [usb_c0]
+  - id: usb_c0
+    cable: 0
+    direction: output
+    tx_buffer_packets: 128
+  - id: usb_c2
+    cable: 2
+    direction: both
+    sysex_max_length: 512
+    thru: [usb_auto_b]
+  - id: usb_auto_b
+    direction: both
+    thru: [usb_c2]
+
+interval:
+  - interval: 10s
+    then:
+      - midi.send_note_on:
+          id: usb_c0
+          note: 60
+      - midi.send_sysex:
+          id: usb_c2
+          data: [0x7E, 0x7F, 0x06, 0x01]

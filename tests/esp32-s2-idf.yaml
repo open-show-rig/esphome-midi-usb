@@ -1,0 +1,27 @@
+esphome:
+  name: midi-usb-test-esp32-s2-idf
+
+esp32:
+  board: esp32-s2-saola-1
+  framework:
+    type: esp-idf
+
+# ESP32-S2 defaults logger to USB_CDC, which shares the USB OTG peripheral with tinyusb.
+logger:
+  level: VERY_VERBOSE
+  hardware_uart: UART0
+
+tinyusb:
+  usb_manufacturer_str: "Open Show Rig"
+  usb_product_str: "ESPHome USB MIDI S2"
+
+external_components:
+  - source:
+      type: local
+      path: ../../esphome-midi/components
+  - source:
+      type: local
+      path: ../components
+
+packages:
+  midi_usb: !include common.yaml
