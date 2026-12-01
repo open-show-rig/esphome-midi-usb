@@ -52,8 +52,8 @@ esp32:
     type: esp-idf
 
 tinyusb:
-  usb_manufacturer_str: "Open Show Rig"
-  usb_product_str: "ESPHome MIDI"
+  usb_manufacturer_str: "ESPHome"
+  usb_product_str: "ESP MIDI"
 
 midi_usb:
   - id: usb_midi
@@ -116,8 +116,8 @@ condition from
 
 ```yaml
 tinyusb:
-  usb_manufacturer_str: "Open Show Rig"
-  usb_product_str: "ESPHome 2x2 MIDI"
+  usb_manufacturer_str: "ESPHome"
+  usb_product_str: "ESP 2x2 MIDI"
 
 uart:
   - id: uart_din_1
