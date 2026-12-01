@@ -64,6 +64,11 @@ tests/
 From the workspace root:
 - Host unit tests: `bash esphome-midi-usb/tests/unit/run.sh` (ASan + UBSan).
 - Compile tests: `esphome compile esphome-midi-usb/tests/<target>.yaml`.
+  Targets cover `esp32-s2-idf`, `esp32-s3-idf`, and `esp32-p4-idf` (matching ESPHome `2026.11.0`'s own `tinyusb`
+  test matrix). `ESP32-H4` and `ESP32-S31` are accepted in the variant allowlist / `#if` guards to stay 1:1 with
+  ESPHome's `tinyusb`, but are not compile-tested yet because ESPHome `2026.11.0` defaults to ESP-IDF 5.5.6
+  (H4/S31 need IDF 6.x, and S31 is single-port USB High-Speed while `TinyUSB` currently only wires
+  `full_speed_config`); they should work once ESPHome core finishes support.
 
 ## Conventions
 

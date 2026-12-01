@@ -26,9 +26,12 @@ any other MIDI port (virtual, UART/DIN, BLE, …).
 - **ESPHome:** Developed and tested against ESPHome 2026.11.0 (and expected to work on newer releases).
 - **Compile-tested (no hardware yet):** ESP32-S3, ESP32-S2, and ESP32-P4 with ESP-IDF.
 - **Supported chips:** ESP32 variants with a USB OTG peripheral supported by ESPHome's `tinyusb` component:
-  **ESP32-S2**, **ESP32-S3**, **ESP32-P4**, **ESP32-H4**, and **ESP32-S31** (ESP-IDF framework).
-  Chips without USB OTG (original ESP32, ESP32-C2/C3/C5/C6/H2, ESP8266, BK72xx, RTL87xx, LN882x) cannot run
-  `tinyusb`.
+  **ESP32-S2**, **ESP32-S3**, and **ESP32-P4** (ESP-IDF framework). **ESP32-H4** and **ESP32-S31** are also
+  included in the component's variant allowlist to match ESPHome's `tinyusb`, but are untested: in ESPHome
+  2026.11.0 they require ESP-IDF 6.x (not yet supported by default ESP-IDF 5.5.x) and full `tinyusb` support
+  (including High-Speed descriptor support on ESP32-S31) is not yet complete in ESPHome core; `midi_usb` should
+  work with them once ESPHome core finishes support. Chips without USB OTG (original ESP32, ESP32-C2/C3/C5/C6/H2,
+  ESP8266, BK72xx, RTL87xx, LN882x) cannot run `tinyusb`.
 - **Home Assistant:** Not required. Works fully standalone or alongside Home Assistant.
 
 ## Installation
