@@ -31,8 +31,9 @@ any other MIDI port (virtual, UART/DIN, BLE, …).
   included in the component's variant allowlist to match ESPHome's `tinyusb`, but are untested: in ESPHome
   2026.11.0 they require ESP-IDF 6.x (not yet supported by default ESP-IDF 5.5.x) and full `tinyusb` support
   (including High-Speed descriptor support on ESP32-S31) is not yet complete in ESPHome core; `midi_usb` should
-  work with them once ESPHome core finishes support. Chips without USB OTG (original ESP32, ESP32-C2/C3/C5/C6/H2,
-  ESP8266, BK72xx, RTL87xx, LN882x) cannot run `tinyusb`.
+  work with them once ESPHome core finishes support. ESP32 variants without USB OTG (original ESP32,
+  ESP32-C2/C3/C5/C6/H2) and non-ESP32 platforms (ESP8266, RP2040, LibreTiny, nRF52, host) are not supported by
+  ESPHome's `tinyusb` component.
 - **Home Assistant:** Not required. Works fully standalone or alongside Home Assistant.
 
 ## Installation
@@ -79,10 +80,12 @@ want to customize the USB product/manufacturer/serial strings, VID/PID, `vbus_mo
   cable numbers are a validation error. Any `midi_usb` ports without an explicit `cable` are assigned to the lowest
   remaining unused cable numbers in YAML order.
 - **max_packets_per_loop** (*Optional*, int, 1–2048): Maximum number of 4-byte USB-MIDI packets drained from the
-  USB RX endpoint per main `loop()` pass. Default `64`.
+  USB RX endpoint per main `loop()` pass (when multiple `midi_usb` ports are configured, the largest value applies
+  to the shared controller). Default `64`.
 - **tx_buffer_packets** (*Optional*, int, 16–4096): Capacity (in 4-byte USB-MIDI packets) of the pre-allocated
-  non-blocking TX ring buffer. When omitted, automatically sized to at least `max(64, ceil(sysex_max_length / 3) + 16)`
-  so any SysEx up to `sysex_max_length` fits atomically.
+  non-blocking TX ring buffer (shared across cables, using the largest required capacity). When omitted,
+  automatically sized to at least `max(64, ceil(sysex_max_length / 3) + 16)` so any SysEx up to `sysex_max_length`
+  fits atomically.
 
 Plus the options shared by every MIDI port (see the
 [`midi` README](https://github.com/open-show-rig/esphome-midi/blob/main/README.md)):
@@ -104,9 +107,10 @@ All triggers (`on_connect`, `on_disconnect`, `on_message`, `on_note_on`, `on_not
 actions (`midi.send`, `midi.send_note_on`, `midi.send_note_off`, `midi.send_control_change`,
 `midi.send_program_change`, `midi.send_pitch_bend`, `midi.send_channel_pressure`, `midi.send_poly_pressure`,
 `midi.send_sysex`, `midi.send_realtime`, `midi.send_raw`, `midi.inject`), and the `midi.is_connected`
-condition from
-[`esphome-midi`](https://github.com/open-show-rig/esphome-midi/blob/main/README.md) work on `midi_usb` ports.
-
+condition from the
+[`midi` component](https://github.com/open-show-rig/esphome-midi/blob/main/README.md) work on `midi_usb` ports.
+See [`esphome-midi/EXAMPLES.md`](https://github.com/open-show-rig/esphome-midi/blob/main/EXAMPLES.md) for
+filtering-thru, remapping, and routing patterns.
 
 `midi.is_connected` (and `on_connect` / `on_disconnect`) tracks `tud_midi_mounted() && !tud_suspended()`:
 - On unmount or USB suspend, the TX ring buffer is cleared and each port's RX parser is reset so a partial SysEx
@@ -180,6 +184,14 @@ midi_usb:
 
 Part of [open-show-rig](https://github.com/open-show-rig). If this is useful to you, please consider
 [sponsoring the maintainer](https://github.com/sponsors/bibach).
+
+## Acknowledgments
+
+- The [ESPHome](https://esphome.io) project and its contributors, including its `tinyusb` component.
+- The [TinyUSB](https://github.com/hathach/tinyusb) project and Espressif's `esp_tinyusb` component.
+
+*open-show-rig is an independent community project and is not affiliated with or endorsed by ESPHome
+or the Open Home Foundation.*
 
 ## License
 
