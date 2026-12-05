@@ -24,7 +24,8 @@ any other MIDI port (virtual, UART/DIN, BLE, …).
 ## Requirements / Compatibility
 
 - **ESPHome:** Developed and tested against ESPHome 2026.11.0 (and expected to work on newer releases).
-- **Compile-tested (no hardware yet):** ESP32-S3, ESP32-S2, and ESP32-P4 with ESP-IDF.
+- **Hardware-tested:** ESP32-S3 with ESP-IDF — LilyGO T-Embed
+- **Compile-tested (no hardware):** ESP32-S2 and ESP32-P4 with ESP-IDF.
 - **Supported chips:** ESP32 variants with a USB OTG peripheral supported by ESPHome's `tinyusb` component:
   **ESP32-S2**, **ESP32-S3**, and **ESP32-P4** (ESP-IDF framework). **ESP32-H4** and **ESP32-S31** are also
   included in the component's variant allowlist to match ESPHome's `tinyusb`, but are untested: in ESPHome
